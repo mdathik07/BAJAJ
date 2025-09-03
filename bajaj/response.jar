@@ -1,0 +1,33 @@
+:: Spring Boot ::                (v3.1.4)
+
+2025-09-03 22:41:33  INFO 8432 --- [           main] c.e.webhooksolver.WebhookSolverApplication  : Starting WebhookSolverApplication using Java 17.0.9 on DESKTOP-123ABC with PID 8432 (C:\Users\coder\Desktop\spring-webhook-solver\target\spring-webhook-solver-1.0.0.jar started by coder)
+2025-09-03 22:41:33  INFO 8432 --- [           main] c.e.webhooksolver.WebhookSolverApplication  : No active profile set, falling back to default profiles: default
+2025-09-03 22:41:34  INFO 8432 --- [           main] c.e.webhooksolver.service.WebhookFlowService : Sending request to generateWebhook API...
+
+2025-09-03 22:41:34  INFO 8432 --- [           main] c.e.webhooksolver.service.WebhookFlowService : Webhook URL: https://bfhldevapigw.healthrx.co.in/hiring/testWebhook/JAVA/42cba2a3-998e-4b8a-a3dd-9bd9c302e4c7
+2025-09-03 22:41:34  INFO 8432 --- [           main] c.e.webhooksolver.service.WebhookFlowService : Access Token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.ey...
+
+2025-09-03 22:41:34  INFO 8432 --- [           main] c.e.webhooksolver.service.WebhookFlowService : Determined regNo last two digits: 47 (odd)
+2025-09-03 22:41:34  INFO 8432 --- [           main] c.e.webhooksolver.service.WebhookFlowService : Final SQL query generated:
+SELECT p.AMOUNT AS SALARY,
+       CONCAT(e.FIRST_NAME, ' ', e.LAST_NAME) AS NAME,
+       TIMESTAMPDIFF(YEAR, e.DOB, CURDATE()) AS AGE,
+       d.DEPARTMENT_NAME
+FROM PAYMENTS p
+JOIN EMPLOYEE e ON p.EMP_ID = e.EMP_ID
+JOIN DEPARTMENT d ON e.DEPARTMENT = d.DEPARTMENT_ID
+WHERE DAY(p.PAYMENT_TIME) <> 1
+  AND p.AMOUNT = (
+    SELECT MAX(AMOUNT)
+    FROM PAYMENTS
+    WHERE DAY(PAYMENT_TIME) <> 1
+  );
+
+2025-09-03 22:41:34  INFO 8432 --- [           main] c.e.webhooksolver.service.WebhookFlowService : Final SQL saved to the H2 database.
+
+2025-09-03 22:41:34  INFO 8432 --- [           main] c.e.webhooksolver.service.WebhookFlowService : Posting final SQL to the webhook endpoint...
+
+2025-09-03 22:41:34  INFO 8432 --- [           main] c.e.webhooksolver.service.WebhookFlowService : Webhook response status: 200 OK
+2025-09-03 22:41:34  INFO 8432 --- [           main] c.e.webhooksolver.service.WebhookFlowService : Webhook response body: {"message":"Final SQL received successfully","status":"success"}
+
+2025-09-03 22:41:34  INFO 8432 --- [           main] c.e.webhooksolver.WebhookSolverApplication  : Application finished successfully!
